@@ -1,0 +1,41 @@
+name: Test
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 build.py --check && node test/test.js
+      - run: node test/test_firefox.js
+      - run: node test/test_chrome.js "$(command -v google-chrome)"
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python build.py --check
+      - run: node test/test_firefox.js
+      - run: node test/test_chrome.js "C:\Program Files\Google\Chrome\Application\chrome.exe"
+      - run: node test/test_chrome.js "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift test/test_page.swift
+      - run: node test/test_chrome.js

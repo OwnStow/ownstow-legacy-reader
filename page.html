@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{POLICY}}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ownstow: open a Legacy package</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Someone left you something</h1>
+<p class="muted">This page opens an Ownstow Legacy package on this computer. It works without the internet, and nothing you type or open here is sent anywhere. You can disconnect first if you like.</p>
+</header>
+<noscript><p class="warning">This page needs JavaScript. If your browser blocks it for files on this computer, try another browser.</p></noscript>
+<p id="trouble" class="warning" role="alert" hidden></p>
+
+<section id="choose">
+<h2>1. The package</h2>
+<p>First get their data from Apple or Google. Then choose the “Ownstow Legacy” folder, or the ZIP files just as you downloaded them, all parts together.</p>
+<p class="buttons"><label class="button">Choose the folder<input id="folder" type="file" webkitdirectory multiple></label>
+<label class="button">Choose ZIP files<input id="zips" type="file" accept=".zip,application/zip" multiple></label></p>
+<details><summary>How do I get their data?</summary>
+<p><strong>From Apple:</strong> a Legacy Contact asks for it at Apple’s Digital Legacy page, with the access key and a death certificate. The folder is in the iCloud Drive part of the download.</p>
+<p><strong>From Google:</strong> they may have named you in Inactive Account Manager. Then Google writes to you. Otherwise ask Google for the data of someone who died. The folder is in the Drive part of the download.</p></details>
+<p id="found" role="status" hidden></p>
+<ul id="unread" class="warning" hidden></ul>
+<p id="several" hidden>These are different packages, not copies of one. Each can have a key of its own. The words that you type are tried on all of them.</p>
+<label id="versions" hidden>There is more than one. <select id="version"></select></label>
+</section>
+
+<section id="key" hidden>
+<h2>2. The key</h2>
+<form id="open-all" hidden><p>This package was left without a key. Anyone who has these files can open it.</p><button>Open it</button></form>
+<form id="open-phrase" hidden><label for="phrase">The passphrase they left you</label><input id="phrase" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Open with the passphrase</button></form>
+<form id="open-words"><label for="words24">The 24 words on the Legacy Kit, with a space between them</label><textarea id="words24" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<p id="count" class="muted small" role="status">0 of 24 words</p><button>Open with the words</button></form>
+</section>
+
+<p id="working" role="status" hidden><span id="working-text"></span> <progress id="bar" max="1"></progress> <button id="stop" class="quiet" hidden>Stop</button></p>
+
+<section id="inside" hidden>
+<p id="when" class="muted small"></p>
+<article id="letter" hidden><h2>A letter for you</h2><p id="letter-text" dir="auto"></p></article>
+<h2>What’s inside</h2>
+<p id="missing" class="warning" hidden></p>
+<ul id="items"></ul>
+<p><button id="more" class="quiet" hidden>Show more</button></p>
+<p class="buttons"><button id="save-all">Save everything</button><button id="close" class="quiet">Close the package</button></p>
+<p class="muted small">What you save is no longer encrypted. Anyone who uses this computer can open it.</p>
+<div id="saved" role="status"></div>
+</section>
+</main>
+<dialog id="show"><p class="bar"><strong id="show-name" dir="auto"></strong><button id="show-close">Close</button></p><div id="show-inside"></div></dialog>
+<footer class="muted small"><p>Version {{VERSION}}. The Ownstow app opens the package too. Get this file only through ownstow.com or from Ownstow’s public project: a false one could steal the words. Compare its checksum if you can.</p>
+<details><summary>Includes work of others</summary><pre>{{LICENSES}}</pre></details></footer>
+<script id="words" type="application/json">{{WORDS}}</script>
+<script id="sodium">{{SODIUM}}</script>
+<script id="format">{{FORMAT}}</script>
+<script id="page">{{PAGE}}</script>
+</body>
+</html>

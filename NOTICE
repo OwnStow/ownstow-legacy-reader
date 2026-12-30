@@ -1,0 +1,9 @@
+Ownstow Legacy Reader
+Copyright 2026 Ownstow
+
+This project includes:
+
+libsodium-sumo.js, from the npm package libsodium-sumo 0.9.0, unchanged. ISC license.
+bip39-english.txt, the English word list of BIP-39 (https://github.com/bitcoin/bips/tree/master/bip-0039). MIT license.
+
+The full texts are in LICENSES.txt.

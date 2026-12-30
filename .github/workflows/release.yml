@@ -1,0 +1,32 @@
+# A version tag such as v1 makes the release: the page as it is in this project, checked against its source, and its checksum.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 build.py --check && sha384sum --check legacy-reader.html.sha384 && node test/test.js
+      - name: The tag is the version in the page
+        run: grep -q "<p>Version ${GITHUB_REF_NAME#v}\." legacy-reader.html
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Download **legacy-reader.html** and open it in your browser. The README says how it goes on."
+            echo
+            echo "SHA-384 checksum:"
+            echo
+            echo "    $(cut -d' ' -f1 legacy-reader.html.sha384)"
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" legacy-reader.html legacy-reader.html.sha384 --title "Ownstow Legacy Reader ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
